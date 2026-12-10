@@ -392,3 +392,31 @@ li::marker { color: var(--accent); }
     .contact-card p { grid-column: 1; margin: 0; }
     .contact-actions { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
 }
+
+.growth-path {
+    display: grid;
+    gap: var(--grid-gap);
+    max-width: 49rem;
+    margin: 0;
+    padding-inline-start: 2.1rem;
+    border-inline-start: 2px solid #a8c4ba;
+}
+
+.growth-path li {
+    margin: 0;
+    padding-inline-start: 0.45rem;
+}
+
+.growth-path li::marker { font-weight: 750; }
+.growth-path h3 span {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: normal;
+}
+
+.growth-path p {
+    margin-top: 0.45rem;
+    color: var(--muted);
+}

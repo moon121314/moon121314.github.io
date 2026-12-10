@@ -36,7 +36,7 @@
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#skills" class="nav-link">Skills</a>
-                <a href="#learning" class="nav-link">Focus</a>
+                <a href="#learning" class="nav-link">Growth path</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
         </div>
@@ -106,7 +106,7 @@
                     <p>Personal projects in API design, database concurrency, and model serving.</p>
                 </div>
                 <div class="projects-grid">
-                    <article class="project-card featured">
+                    <article id="factory-traffic" class="project-card featured">
                         <header>
                             <p class="project-type">Backend · Concurrency and recovery</p>
                             <h3>Factory Traffic Management System</h3>
@@ -141,7 +141,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article id="expense-tracker" class="project-card">
                         <header>
                             <p class="project-type">Backend · API design and testing</p>
                             <h3>Expense Tracker API</h3>
@@ -172,7 +172,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article id="ml-expense" class="project-card">
                         <header>
                             <p class="project-type">Personal ML project · Model serving</p>
                             <h3>ML Expense Platform</h3>
@@ -202,7 +202,7 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article id="docu-rag" class="project-card">
                         <header>
                             <p class="project-type">Personal AI project · Document retrieval</p>
                             <h3>Docu-RAG API</h3>
@@ -288,12 +288,25 @@ Content-Type: application/json
         </section>
 
         <section id="learning" tabindex="-1" class="section section-alt">
-            <div class="container about-layout">
-                <h2>Backend engineering focus</h2>
-                <div class="about-copy">
-                    <p><strong>Now:</strong> I’m pursuing junior Python backend roles where I can build Django APIs, work with PostgreSQL, and write automated tests.</p>
-                    <p><strong>Next:</strong> I want to get better at deploying and monitoring backend services. Over time, I’d like to use those skills to build APIs that serve machine learning models.</p>
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Growth path</h2>
+                    <p>I’m pursuing junior Python backend roles and building toward a specialty in ML infrastructure.</p>
                 </div>
+                <ol class="growth-path">
+                    <li aria-current="step">
+                        <h3>Python backend engineering <span>Current focus</span></h3>
+                        <p>I build Django APIs at Felna Tech. My <a href="#expense-tracker">Expense Tracker API</a> shows how I work with FastAPI, PostgreSQL, and automated tests.</p>
+                    </li>
+                    <li>
+                        <h3>Reliable backend services</h3>
+                        <p>I’m deepening my skills in service boundaries, failure recovery, and repeatable deployments. My <a href="#factory-traffic">Factory Traffic project</a> gave me practice with concurrent updates and restart recovery.</p>
+                    </li>
+                    <li>
+                        <h3>ML infrastructure</h3>
+                        <p>I want to specialize in serving and monitoring models. I’ve explored that through <a href="#ml-expense">ML Expense Platform</a> and built a document retrieval API in <a href="#docu-rag">Docu-RAG</a>.</p>
+                    </li>
+                </ol>
             </div>
         </section>
 
