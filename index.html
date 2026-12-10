@@ -73,8 +73,8 @@
             <div class="container about-layout">
                 <h2>About me</h2>
                 <div class="about-copy">
-                    <p>I earned my B.Tech in Computer Science and Engineering with a specialization in Machine Learning from Lovely Professional University, India. My day-to-day work at Felna Tech is centered on Python backend development.</p>
-                    <p>I’m interested in how API contracts, data models, and database transactions help keep services reliable as they grow. Over time, I want to apply those same principles to model deployment and ML infrastructure.</p>
+                    <p>I earned a B.Tech in Computer Science and Engineering from Lovely Professional University in India, specializing in machine learning.</p>
+                    <p>I’m interested in how API contracts, data models, and database transactions keep backend services reliable as they grow.</p>
                 </div>
             </div>
         </section>
@@ -91,9 +91,9 @@
                         <p class="organization">Felna Tech</p>
                     </div>
                     <ul>
-                        <li>Build Django features and REST endpoints independently, tracing existing request flows so new behavior fits the application.</li>
-                        <li>Update JavaScript, HTML, and CSS in existing pages when a backend change affects the interface.</li>
-                        <li>Revise implementations based on senior developers’ code reviews to align with the team’s conventions.</li>
+                        <li>Trace existing request flows before building Django features and REST endpoints independently.</li>
+                        <li>Update existing pages in JavaScript, HTML, and CSS when backend changes affect the interface.</li>
+                        <li>Apply feedback from senior developers’ code reviews to follow the team’s conventions.</li>
                     </ul>
                 </article>
             </div>
@@ -128,7 +128,7 @@
                         </div>
                         <details class="project-detail">
                             <summary>How I handled concurrent sensor events</summary>
-                            <p>Two arrivals for the same junction can read the same queue count if both transactions read before either commits. Each request first locks the junction row with PostgreSQL <code>SELECT … FOR UPDATE</code>, then checks the event ID and updates the queue in the same transaction.</p>
+                            <p>When two arrival events update the same queue, both transactions could read the same count and overwrite each other’s updates. Each request first locks the junction row with PostgreSQL <code>SELECT … FOR UPDATE</code>, then checks the event ID and updates the queue in the same transaction.</p>
                             <p>Starting at zero, the first request commits a count of one. The second waits, reads the committed count, and increments it to two. A retry with the same event ID leaves the count unchanged. This serializes updates for one junction while allowing separate junctions to proceed independently.</p>
                         </details>
                         <div class="project-actions">
@@ -161,7 +161,7 @@
                             <span>Docker</span>
                             <span>pytest</span>
                         </div>
-                        <p class="project-proof"><strong>Testing:</strong> The repository reports 91% pytest coverage and includes a GitHub Actions workflow.</p>
+                        <p class="project-proof"><strong>Testing:</strong> The repository reports 91% test coverage and uses GitHub Actions to run pytest.</p>
                         <div class="project-actions">
                             <a href="https://expense-tracker-adds.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for Expense Tracker API">
                                 Live API <span aria-hidden="true">↗</span>
@@ -178,7 +178,7 @@
                             <h3>ML Expense Platform</h3>
                         </header>
                         <p class="project-description">
-                            Built an API that sorts free-text expense descriptions into categories using TF-IDF and logistic regression.
+                            Built an API that classifies free-text expense descriptions using TF-IDF and logistic regression.
                         </p>
                         <ul class="project-features">
                             <li>Loaded the model once at startup so requests can reuse it.</li>
@@ -211,8 +211,8 @@
                             Built an API to help readers find answers in PDF documents without searching each page manually.
                         </p>
                         <ul class="project-features">
-                            <li>Stored document embeddings in ChromaDB so questions can retrieve related passages.</li>
-                            <li>Used LangChain to pass the retrieved context to Gemini when generating an answer.</li>
+                            <li>Stored document embeddings in ChromaDB to retrieve passages relevant to each question.</li>
+                            <li>Used LangChain to pass the retrieved passages to Gemini as context for its answer.</li>
                         </ul>
                         <div class="project-tags">
                             <span>Python</span>
@@ -223,7 +223,7 @@
                         </div>
                         <details class="project-detail">
                             <summary>See an example API request</summary>
-                            <p>With a document indexed, send a question to the API. The response contains an <code>answer</code> field generated using retrieved passages from that document.</p>
+                            <p>After indexing a PDF, send a question to the API. It returns an <code>answer</code> based on the passages it retrieves.</p>
                             <pre><code>POST /chat
 Content-Type: application/json
 
@@ -292,7 +292,7 @@ Content-Type: application/json
                 <h2>Engineering direction</h2>
                 <div class="about-copy">
                     <p>My focus is Python backend engineering. I’m deepening my skills in service design, database transactions, and repeatable deployments.</p>
-                    <p>I want to apply that foundation to ML infrastructure, especially serving and monitoring models through APIs.</p>
+                    <p>I’d like to apply those skills to ML infrastructure, especially serving models through APIs and monitoring them in production.</p>
                 </div>
             </div>
         </section>
@@ -301,7 +301,7 @@ Content-Type: application/json
             <div class="container">
                 <div class="contact-card">
                     <h2>Get in touch</h2>
-                    <p>I’m open to junior Python backend roles involving Django, REST APIs, and PostgreSQL. Email me to discuss a role or a project.</p>
+                    <p>I’m open to junior Python backend roles focused on Django, REST APIs, and PostgreSQL.</p>
                     <p class="contact-address">kamruzzamanmoon13@gmail.com</p>
                     <div class="contact-actions">
                         <a href="mailto:kamruzzamanmoon13@gmail.com" class="btn btn-primary">Email me</a>
