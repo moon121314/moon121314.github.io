@@ -237,7 +237,7 @@ h1 {
 h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); letter-spacing: -0.045em; }
 h3 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -0.025em; }
 
-.about-layout, .experience-grid, .projects-grid, .skills-grid, .journey-grid {
+.about-layout, .experience-grid, .projects-grid, .skills-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--grid-gap);
@@ -255,7 +255,7 @@ h3 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -0.025em; }
 
 .experience-card h3, .project-type + h3 { margin-top: 0.45rem; }
 .experience-card .organization { margin-block: 0.45rem; color: var(--ink); font-weight: 700; }
-.experience-card li, .project-description, .project-features, .journey-grid li > p:not(.eyebrow), .learning-note p { color: var(--muted); }
+.experience-card li, .project-description, .project-features { color: var(--muted); }
 
 .experience-card ul, .project-features {
     padding-inline-start: 1.2rem;
@@ -317,40 +317,31 @@ li::marker { color: var(--accent); }
 .contact-card .btn-secondary { color: white; }
 .site-footer { padding-block: 1.35rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
 
-.learning-note {
-    margin-top: 1.25rem;
-    padding-left: 1rem;
-    border-left: 3px solid #8bbcab;
-}
-
-.learning-note p { margin-top: 0.4rem; }
-
-.journey-grid {
-    padding: 0;
-    margin: 0;
-    list-style-position: inside;
-}
-
-.journey-grid li {
-    margin: 0;
-    padding: 1.2rem;
+.project-detail, .project-proof {
+    padding: 0.8rem 0.9rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: white;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.92rem;
 }
 
-.journey-grid li::marker { font-weight: 750; }
-
-.journey-grid li[aria-current="step"] {
-    border-color: #a8c4ba;
-    background: #e6f3ec;
+.project-detail summary {
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.journey-grid h3 { margin-block: 0.45rem; }
-.journey-status { margin-top: 0.8rem; }
+.project-detail p { margin-top: 0.65rem; }
+
+.project-detail pre {
+    margin: 0.65rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 
 @media (min-width: 38rem) {
-    .projects-grid, .skills-grid, .journey-grid {
+    .projects-grid, .skills-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -387,7 +378,7 @@ li::marker { color: var(--accent); }
 }
 
 @media (min-width: 64rem) {
-    .skills-grid, .journey-grid {
+    .skills-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 

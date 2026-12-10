@@ -36,7 +36,7 @@
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#skills" class="nav-link">Skills</a>
-                <a href="#learning" class="nav-link">Journey</a>
+                <a href="#learning" class="nav-link">Direction</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
         </div>
@@ -48,7 +48,7 @@
                 <div class="hero-content">
                     <p class="eyebrow">Python Backend Developer</p>
                     <h1>Md Kamruzzaman <span class="preferred-name">(Moon)</span></h1>
-                    <p class="hero-description">I build backend features and REST APIs with Python and Django at Felna Tech. I’m developing the skills to design reliable services and, over time, build the infrastructure that runs machine learning models.</p>
+                    <p class="hero-description">I build backend features and REST APIs with Python and Django at Felna Tech. My projects explore database transactions, API design, and automated testing.</p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">View Projects</a>
                         <a href="#contact" class="btn btn-secondary">Contact Me</a>
@@ -91,10 +91,9 @@
                         <p class="organization">Felna Tech</p>
                     </div>
                     <ul>
-                        <li>Develop backend features and REST APIs independently using Python and Django.</li>
-                        <li>Trace existing request flows and follow the team’s conventions when extending the application.</li>
-                        <li>Update existing pages and components with JavaScript, HTML, and CSS when backend changes affect the interface.</li>
-                        <li>Collaborate with senior developers through code reviews and incorporate their feedback into revisions.</li>
+                        <li>Build Django features and REST endpoints independently, tracing existing request flows so new behavior fits the application.</li>
+                        <li>Update JavaScript, HTML, and CSS in existing pages when a backend change affects the interface.</li>
+                        <li>Revise implementations based on senior developers’ code reviews to align with the team’s conventions.</li>
                     </ul>
                 </article>
             </div>
@@ -113,12 +112,12 @@
                             <h3>Factory Traffic Management System</h3>
                         </header>
                         <p class="project-description">
-                            Built an event-driven API for coordinating traffic at a factory intersection. It handles simultaneous sensor events and restores signal state after a restart.
+                            Built an event-driven API to explore how a factory intersection can handle simultaneous sensor events and recover after a restart.
                         </p>
                         <ul class="project-features">
                             <li>Serialized updates with PostgreSQL row locks so concurrent events use the latest state.</li>
                             <li>Used a state machine for signal transitions and a two-pass recovery routine for restarts.</li>
-                            <li>Added tests for state transitions and concurrent events.</li>
+                            <li>Added tests for state transitions, duplicate events, and queue behavior.</li>
                         </ul>
                         <div class="project-tags">
                             <span>Python</span>
@@ -127,6 +126,11 @@
                             <span>SQLAlchemy</span>
                             <span>pytest</span>
                         </div>
+                        <details class="project-detail">
+                            <summary>How I handled concurrent sensor events</summary>
+                            <p>Two arrivals for the same junction can read the same queue count if both transactions read before either commits. Each request first locks the junction row with PostgreSQL <code>SELECT … FOR UPDATE</code>, then checks the event ID and updates the queue in the same transaction.</p>
+                            <p>Starting at zero, the first request commits a count of one. The second waits, reads the committed count, and increments it to two. A retry with the same event ID leaves the count unchanged. This serializes updates for one junction while allowing separate junctions to proceed independently.</p>
+                        </details>
                         <div class="project-actions">
                             <a href="https://factory-traffic-management-leeq.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for Factory Traffic Management System">
                                 Live API <span aria-hidden="true">↗</span>
@@ -143,11 +147,11 @@
                             <h3>Expense Tracker API</h3>
                         </header>
                         <p class="project-description">
-                            Built a REST API for tracking personal expenses, with filters for category and minimum amount.
+                            Built a REST API to make personal expenses easier to record and review, with filters for category and minimum amount.
                         </p>
                         <ul class="project-features">
                             <li>Used SQLAlchemy with PostgreSQL and versioned schema changes with Alembic.</li>
-                            <li>Separated request handling, business logic, and database access. Added automated tests in GitHub Actions.</li>
+                            <li>Separated request handling, business logic, and database access.</li>
                         </ul>
                         <div class="project-tags">
                             <span>Python</span>
@@ -157,6 +161,7 @@
                             <span>Docker</span>
                             <span>pytest</span>
                         </div>
+                        <p class="project-proof"><strong>Testing:</strong> The repository reports 91% pytest coverage and includes a GitHub Actions workflow.</p>
                         <div class="project-actions">
                             <a href="https://expense-tracker-adds.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for Expense Tracker API">
                                 Live API <span aria-hidden="true">↗</span>
@@ -203,7 +208,7 @@
                             <h3>Docu-RAG API</h3>
                         </header>
                         <p class="project-description">
-                            Built an API for asking questions about PDF documents.
+                            Built an API to help readers find answers in PDF documents without searching each page manually.
                         </p>
                         <ul class="project-features">
                             <li>Stored document embeddings in ChromaDB so questions can retrieve related passages.</li>
@@ -216,6 +221,14 @@
                             <span>ChromaDB</span>
                             <span>Gemini API</span>
                         </div>
+                        <details class="project-detail">
+                            <summary>See an example API request</summary>
+                            <p>With a document indexed, send a question to the API. The response contains an <code>answer</code> field generated using retrieved passages from that document.</p>
+                            <pre><code>POST /chat
+Content-Type: application/json
+
+{"question":"What are the main points?"}</code></pre>
+                        </details>
                         <div class="project-actions">
                             <a href="https://github.com/moon121314/docu-rag-api" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Source code for Docu-RAG API">
                                 Source code <span aria-hidden="true">↗</span>
@@ -248,6 +261,7 @@
                             <li>PostgreSQL</li>
                             <li>SQL</li>
                             <li>SQLAlchemy</li>
+                            <li>Alembic</li>
                         </ul>
                     </article>
                     <article class="skill-card">
@@ -270,38 +284,16 @@
                         </ul>
                     </article>
                 </div>
-                <div class="learning-note">
-                    <h3>Learning direction</h3>
-                    <p>I’m studying backend architecture and deployment. Model serving, monitoring, and ML infrastructure are longer-term areas of study.</p>
-                </div>
             </div>
         </section>
 
         <section id="learning" tabindex="-1" class="section section-alt">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Engineering journey</h2>
-                    <p>My current focus and the work I want to grow into.</p>
+            <div class="container about-layout">
+                <h2>Engineering direction</h2>
+                <div class="about-copy">
+                    <p>My focus is Python backend engineering. I’m deepening my skills in service design, database transactions, and repeatable deployments.</p>
+                    <p>I want to apply that foundation to ML infrastructure, especially serving and monitoring models through APIs.</p>
                 </div>
-                <ol class="journey-grid">
-                    <li aria-current="step">
-                        <h3>Python Backend Engineering</h3>
-                        <p>Build backend features, work with databases, and develop reliable APIs.</p>
-                        <p class="eyebrow journey-status">Current focus</p>
-                    </li>
-                    <li>
-                        <h3>Advanced Backend Engineering</h3>
-                        <p>Design services with clearer boundaries, predictable failure handling, and repeatable deployments.</p>
-                    </li>
-                    <li>
-                        <h3>MLOps Engineering</h3>
-                        <p>Learn to deploy, monitor, and maintain models across their lifecycle.</p>
-                    </li>
-                    <li>
-                        <h3>AI Engineering</h3>
-                        <p>Design and evaluate AI features that can be operated as part of a larger application.</p>
-                    </li>
-                </ol>
             </div>
         </section>
 
@@ -309,7 +301,7 @@
             <div class="container">
                 <div class="contact-card">
                     <h2>Get in touch</h2>
-                    <p>I’m interested in Python backend development opportunities. Email me to discuss a role or ask about a project.</p>
+                    <p>I’m open to junior Python backend roles involving Django, REST APIs, and PostgreSQL. Email me to discuss a role or a project.</p>
                     <p class="contact-address">kamruzzamanmoon13@gmail.com</p>
                     <div class="contact-actions">
                         <a href="mailto:kamruzzamanmoon13@gmail.com" class="btn btn-primary">Email me</a>
