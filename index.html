@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Md Kamruzzaman (Moon) builds REST APIs with Django and FastAPI at Felna Tech. Explore his Python backend projects, PostgreSQL work, and path toward MLOps.">
     <meta name="author" content="Md Kamruzzaman">
-    <meta name="theme-color" content="#101d28">
+    <meta name="theme-color" content="#090f14">
 
     <meta property="og:title" content="Md Kamruzzaman | Python Backend Developer · Django &amp; FastAPI">
     <meta property="og:description" content="Md Kamruzzaman (Moon) builds REST APIs with Django and FastAPI at Felna Tech. Explore his Python backend projects, PostgreSQL work, and path toward MLOps.">
@@ -19,6 +19,7 @@
     <link rel="canonical" href="https://moon121314.github.io/">
 
     <title>Md Kamruzzaman | Python Backend Developer · Django &amp; FastAPI</title>
+    <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -28,10 +29,12 @@
     <header class="site-header">
         <div class="container nav-container">
             <a href="#home" class="logo" aria-label="Md Kamruzzaman home">MK<span>.</span></a>
+            <button class="theme" aria-label="Switch to light theme"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>
             <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <span></span><span></span><span></span>
             </button>
             <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+                <a href="#home" class="nav-link">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#projects" class="nav-link">Projects</a>
@@ -43,20 +46,19 @@
     </header>
 
     <main id="main" tabindex="-1">
-        <section id="home" class="hero section">
+        <section id="home" tabindex="-1" class="hero section">
             <div class="container hero-grid">
                 <div class="hero-content">
                     <p class="eyebrow">Python Backend Developer</p>
                     <h1>Md Kamruzzaman <span class="preferred-name">(Moon)</span></h1>
                     <p class="hero-description">I build REST APIs with <strong>Django and FastAPI</strong> and optimize PostgreSQL queries at Felna Tech. I’m open to junior Python backend roles.</p>
                     <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="Md_Kamruzzaman_Junior_Python_Developer.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
+                        <a href="#projects" class="btn btn-primary">View Projects <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                        <a href="Md_Kamruzzaman_Junior_Python_Developer.pdf" class="btn btn-secondary" download><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download CV</a>
                     </div>
-                    <div class="hero-links">
-                        <a href="#contact">Contact Me</a>
-                        <a href="https://github.com/moon121314" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/kamruzzaman-moon-5a83281b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <div class="hero-links"><span><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Dhaka, Bangladesh</span>
+                        <a href="https://github.com/moon121314" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon GitHub" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1-.8-2c4-.5 7-2 7-7q0-2-2-4c.3-1 .3-2 0-3q-2 0-4 1a15 15 0 0 0-6 0Q7 2 5 2q-.6 1 0 3-2 2-2 4c0 5 3 6.5 7 7q-1 1-1 2"/></svg></a>
+                        <a href="https://www.linkedin.com/in/kamruzzaman-moon-5a83281b7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon LinkedIn" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg></a>
                     </div>
                 </div>
                 <figure class="profile-card">
@@ -64,7 +66,7 @@
                         <source srcset="assets/profile.webp" type="image/webp">
                         <img src="profile_pic.jpg" alt="Portrait of Md Kamruzzaman" width="959" height="960" class="profile-pic">
                     </picture>
-                    <figcaption>Dhaka, Bangladesh</figcaption>
+
                 </figure>
             </div>
         </section>
@@ -92,10 +94,12 @@
                     </div>
                     <ul>
                         <li>Build and maintain REST APIs with <strong>Django and FastAPI</strong> and validate incoming data.</li>
+                    </ul>
+                    <details><summary>Read more</summary><ul>
                         <li>Integrate PostgreSQL databases and optimize queries for existing applications.</li>
                         <li>Develop backend features and update the interface for the IGL Group website.</li>
                         <li>Customized a website’s admin panel and frontend and deployed the site through cPanel.</li>
-                    </ul>
+                    </ul></details>
                 </article>
             </div>
         </section>
@@ -108,6 +112,7 @@
                 </div>
                 <div class="projects-grid">
                     <article id="factory-traffic" class="project-card featured">
+                        <img class="preview" loading="lazy" alt="" src="assets/factory-traffic.svg" width="560" height="208">
                         <header>
                             <p class="project-type">Backend · Concurrency and recovery</p>
                             <h3>Factory Traffic Management System</h3>
@@ -115,11 +120,6 @@
                         <p class="project-description">
                             Built an event-driven API to explore how a factory intersection can handle simultaneous sensor events and recover after a restart.
                         </p>
-                        <ul class="project-features">
-                            <li>Serialized updates with PostgreSQL row locks so concurrent events use the latest state.</li>
-                            <li>Used a state machine for signal transitions and a two-pass recovery routine for restarts.</li>
-                            <li>Wrote 50 automated tests covering concurrent updates, duplicate events, and signal transitions.</li>
-                        </ul>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
@@ -127,22 +127,28 @@
                             <span>SQLAlchemy</span>
                             <span>pytest</span>
                         </div>
-                        <details class="project-detail">
-                            <summary>How I handled concurrent sensor events</summary>
+                        <details><summary>Read more</summary>
+                        <ul class="project-features">
+                            <li>Serialized updates with PostgreSQL row locks so concurrent events use the latest state.</li>
+                            <li>Used a state machine for signal transitions and a two-pass recovery routine for restarts.</li>
+                            <li>Wrote 50 automated tests covering concurrent updates, duplicate events, and signal transitions.</li>
+                        </ul>
+                            <strong>How I handled concurrent sensor events</strong>
                             <p>When two arrival events update the same queue, both transactions could read the same count and overwrite each other’s updates. Each request first locks the junction row with PostgreSQL <code>SELECT … FOR UPDATE</code>, then checks the event ID and updates the queue in the same transaction.</p>
                             <p>Starting at zero, the first request commits a count of one. The second waits, reads the committed count, and increments it to two. A retry with the same event ID leaves the count unchanged. This serializes updates for one junction while allowing separate junctions to proceed independently.</p>
                         </details>
                         <div class="project-actions">
                             <a href="https://factory-traffic-management-leeq.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for Factory Traffic Management System">
-                                Live API <span aria-hidden="true">↗</span>
+                                <svg class="icon link" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg> Live
                             </a>
                             <a href="https://github.com/moon121314/factory-traffic-management" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Source code for Factory Traffic Management System">
-                                Source code <span aria-hidden="true">↗</span>
+                                <svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code
                             </a>
                         </div>
                     </article>
 
                     <article id="expense-tracker" class="project-card">
+                        <img class="preview" loading="lazy" alt="" src="assets/expense-tracker.svg" width="560" height="208">
                         <header>
                             <p class="project-type">Backend · API design and testing</p>
                             <h3>Expense Tracker API</h3>
@@ -150,10 +156,6 @@
                         <p class="project-description">
                             Built eight REST endpoints for recording and reviewing expenses, with pagination and filters for category and minimum amount.
                         </p>
-                        <ul class="project-features">
-                            <li>Used SQLAlchemy with PostgreSQL and versioned schema changes with Alembic.</li>
-                            <li>Used JWT authentication to limit each user to their own expense records.</li>
-                        </ul>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
@@ -162,18 +164,25 @@
                             <span>Docker</span>
                             <span>pytest</span>
                         </div>
-                        <p class="project-proof"><strong>Testing:</strong> The repository reports 91% test coverage and uses GitHub Actions to run pytest.</p>
+                        <details><summary>Read more</summary>
+                        <ul class="project-features">
+                            <li>Used SQLAlchemy with PostgreSQL and versioned schema changes with Alembic.</li>
+                            <li>Used JWT authentication to limit each user to their own expense records.</li>
+                        </ul>
+                            <p class="project-proof"><strong>Testing:</strong> The repository reports 91% test coverage and uses GitHub Actions to run pytest.</p>
+                        </details>
                         <div class="project-actions">
                             <a href="https://expense-tracker-adds.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for Expense Tracker API">
-                                Live API <span aria-hidden="true">↗</span>
+                                <svg class="icon link" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg> Live
                             </a>
                             <a href="https://github.com/moon121314/expense-tracker" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Source code for Expense Tracker API">
-                                Source code <span aria-hidden="true">↗</span>
+                                <svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code
                             </a>
                         </div>
                     </article>
 
                     <article id="ml-expense" class="project-card">
+                        <img class="preview" loading="lazy" alt="" src="assets/ml-expense.svg" width="560" height="208">
                         <header>
                             <p class="project-type">Personal ML project · Model serving</p>
                             <h3>ML Expense Platform</h3>
@@ -181,10 +190,6 @@
                         <p class="project-description">
                             Built an API that classifies free-text expense descriptions using TF-IDF and logistic regression.
                         </p>
-                        <ul class="project-features">
-                            <li>Loaded the model at startup and measured about 5 ms per prediction. Load-tested the API at over 500 requests per second.</li>
-                            <li>Tracked experiments in MLflow and added Prometheus metrics for request latency and prediction counts.</li>
-                        </ul>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>scikit-learn</span>
@@ -193,17 +198,23 @@
                             <span>Kubernetes</span>
                             <span>Docker</span>
                         </div>
+                        <details><summary>Read more</summary>
+                        <ul class="project-features">
+                            <li>Loaded the model at startup and measured about 5 ms per prediction. Load-tested the API at over 500 requests per second.</li>
+                            <li>Tracked experiments in MLflow and added Prometheus metrics for request latency and prediction counts.</li>
+                        </ul></details>
                         <div class="project-actions">
                             <a href="https://ml-expense-platform.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Live API docs for ML Expense Platform">
-                                Live API <span aria-hidden="true">↗</span>
+                                <svg class="icon link" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg> Live
                             </a>
                             <a href="https://github.com/moon121314/ml-expense-platform" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Source code for ML Expense Platform">
-                                Source code <span aria-hidden="true">↗</span>
+                                <svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code
                             </a>
                         </div>
                     </article>
 
                     <article id="docu-rag" class="project-card">
+                        <img class="preview" loading="lazy" alt="" src="assets/docu-rag.svg" width="560" height="208">
                         <header>
                             <p class="project-type">Personal AI project · Document retrieval</p>
                             <h3>Docu-RAG API</h3>
@@ -211,10 +222,6 @@
                         <p class="project-description">
                             Built an API to help readers find answers in PDF documents without searching each page manually.
                         </p>
-                        <ul class="project-features">
-                            <li>Stored document embeddings in ChromaDB to retrieve passages relevant to each question.</li>
-                            <li>Used LangChain to pass the retrieved passages to Gemini as context for its answer.</li>
-                        </ul>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
@@ -222,8 +229,12 @@
                             <span>ChromaDB</span>
                             <span>Gemini API</span>
                         </div>
-                        <details class="project-detail">
-                            <summary>See an example API request</summary>
+                        <details><summary>Read more</summary>
+                        <ul class="project-features">
+                            <li>Stored document embeddings in ChromaDB to retrieve passages relevant to each question.</li>
+                            <li>Used LangChain to pass the retrieved passages to Gemini as context for its answer.</li>
+                        </ul>
+                            <strong>See an example API request</strong>
                             <p>After indexing a PDF, send a question to the API. It returns an <code>answer</code> based on the passages it retrieves.</p>
                             <pre><code>POST /chat
 Content-Type: application/json
@@ -231,8 +242,9 @@ Content-Type: application/json
 {"question":"What are the main points?"}</code></pre>
                         </details>
                         <div class="project-actions">
+                            <button class="example"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg> Example</button>
                             <a href="https://github.com/moon121314/docu-rag-api" target="_blank" rel="noopener noreferrer" class="project-link primary-link" aria-label="Source code for Docu-RAG API">
-                                Source code <span aria-hidden="true">↗</span>
+                                <svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code
                             </a>
                         </div>
                     </article>
@@ -319,9 +331,10 @@ Content-Type: application/json
                     <p>I’m open to junior Python backend roles using Django or FastAPI. I’m especially interested in building REST APIs backed by PostgreSQL.</p>
                     <p class="contact-address">kamruzzamanmoon13@gmail.com</p>
                     <div class="contact-actions">
-                        <a href="mailto:kamruzzamanmoon13@gmail.com" class="btn btn-primary">Email me</a>
-                        <a href="https://github.com/moon121314" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-                        <a href="https://www.linkedin.com/in/kamruzzaman-moon-5a83281b7/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+                        <a href="mailto:kamruzzamanmoon13@gmail.com" class="btn btn-primary">Email me <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                        <button class="btn btn-secondary copy"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg> <span aria-live="polite">Copy email</span></button>
+                        <a href="https://github.com/moon121314" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="GitHub" title="GitHub"><svg class="icon GitHub" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1-.8-2c4-.5 7-2 7-7q0-2-2-4c.3-1 .3-2 0-3q-2 0-4 1a15 15 0 0 0-6 0Q7 2 5 2q-.6 1 0 3-2 2-2 4c0 5 3 6.5 7 7q-1 1-1 2"/></svg></a>
+                        <a href="https://www.linkedin.com/in/kamruzzaman-moon-5a83281b7/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="LinkedIn" title="LinkedIn"><svg class="icon LinkedIn" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg></a>
                     </div>
                 </div>
             </div>
