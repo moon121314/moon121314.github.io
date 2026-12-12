@@ -8,7 +8,7 @@
     --line: #2a3945;
     --accent: #50e3c5;
     --on: #05221e;
-    --space: clamp(40px, 5.25vw, 72px);
+    --space: clamp(32px, 4.2vw, 58px);
     font: 100%/1.6 system-ui, sans-serif;
     scroll-padding-top: 80px;
     background: var(--bg);
@@ -64,9 +64,9 @@ h2 { font-size: clamp(2rem,4vw,3rem); }
 h3 { font-size: 1.375rem; letter-spacing: -.025em; }
 p,li,details { color: var(--muted); }
 strong { color: var(--text); }
-.hero { padding-bottom: 8px; background: radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 48%); }
+.hero { position: relative; padding-bottom: 64px; background: radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 48%); }
 .hero-grid,.about-layout,.projects-grid,.skills-grid { display: grid; gap: 32px; }
-.hero-grid { grid-template-columns: 1.8fr 1fr; align-items: center; gap: 3%; max-width: 1056px; }
+.hero-grid { grid-template-columns: 1.8fr 1fr; align-items: center; gap: 2%; max-width: 1024px; }
 .eyebrow,.project-type { color: var(--accent); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
 .hero .eyebrow { display: flex; align-items: center; gap: 16px; }
 .hero .eyebrow:before { content: ""; width: 40px; height: 2px; background: currentColor; }
@@ -86,10 +86,10 @@ strong { color: var(--text); }
 .hero-links a svg { width: 24px; height: 24px; }
 .scroll-cue {
     display: grid; place-items: center; width: 44px; height: 44px;
-    margin: 16px auto 0; color: var(--muted);
+    position: absolute; inset-inline: 0; bottom: 8px; margin-inline: auto; color: var(--muted);
 }
 .scroll-cue:hover { color: var(--accent); }
-.profile-card { box-shadow: 0 0 72px color-mix(in srgb,var(--accent) 16%,transparent); padding: 8px; border-radius: 32px; border: 1px solid color-mix(in srgb,var(--accent) 42%,var(--line)); transform: rotate(2deg); }
+.profile-card { box-shadow: 0 0 80px 8px color-mix(in srgb,var(--accent) 20%,transparent); padding: 8px; border-radius: 32px; border: 1px solid color-mix(in srgb,var(--accent) 42%,var(--line)); transform: rotate(2deg); }
 picture { display: block; overflow: hidden; border-radius: 24px; }
 .profile-pic { display: block; width: 100%; height: auto; transform: scale(1.38); transform-origin: 48% bottom; }
 .about-layout { grid-template-columns: 1fr 2fr; }
@@ -110,9 +110,10 @@ p + p,.section-heading p,.contact-card p,details p { margin-top: 16px; }
 .experience-card summary { margin-top: 8px; }
 .growth-path li + li { margin-top: 40px; }
 .growth-path h3 { color: var(--text); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.projects-grid,.skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; align-items: start; }
+.projects-grid,.skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.skills-grid { align-items: start; }
 .project-card,.skill-card,.contact-card { border-radius: 20px; border: 1px solid var(--line); background: var(--card); padding: 24px; }
-.projects-grid { align-items: stretch; }
+.projects-grid { grid-auto-rows: auto; align-items: stretch; }
 .project-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
 .preview { width: calc(100% + 48px); margin: -24px -24px 8px; height: auto; border-radius: 19px 19px 0 0; }
 .project-type { font-size: .72rem; margin-bottom: 8px; }
@@ -123,9 +124,9 @@ p + p,.section-heading p,.contact-card p,details p { margin-top: 16px; }
     border-radius: 8px; padding: 4px 10px; font-size: .8125rem; font-weight: 600; letter-spacing: normal;
 }
 summary { font-weight: 600; min-height: 44px; padding-block: 9px; }
-.project-tags { gap: 6px; }
+.project-tags { gap: 4px; }
 .project-tags.compact { flex-wrap: nowrap; }
-.project-tags span { font-size: .75rem; padding-inline: 8px; white-space: nowrap; }
+.project-tags span { font-size: .75rem; padding-inline: 6px; white-space: nowrap; }
 .project-tags > span { flex: none; }
 .more-tags { min-width: 44px; height: 44px; color: var(--accent); }
 .more-tags span { display: block; }
@@ -139,7 +140,7 @@ summary { font-weight: 600; min-height: 44px; padding-block: 9px; }
 [data-theme="light"] :is(.btn,.project-link,.example,.theme,.more-tags):hover { filter: brightness(.94); }
 details ul { padding-left: 20px; margin: 16px 0; }
 pre { padding: 16px; margin-top: 16px; background: var(--bg); white-space: pre-wrap; }
-.project-actions { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; gap: 8px; }
+.project-actions { flex: none; margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; gap: 8px; }
 .project-link,.example { min-height: 44px; padding: 8px 16px; font-size: .9rem; }
 .contact-card { text-align: center; max-width: 800px; margin: auto; padding: clamp(24px,5vw,64px); }
 .contact-card p { max-width: 56ch; margin-inline: auto; }
@@ -148,6 +149,11 @@ pre { padding: 16px; margin-top: 16px; background: var(--bg); white-space: pre-w
 .contact-actions a[title] { padding: 8px 12px; }
 footer { text-align: center; padding: 24px; border-top: 1px solid var(--line); font-size: .875rem; }
 @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue .icon { animation: cue-bounce 2.4s ease-in-out infinite; }
+    @keyframes cue-bounce {
+        0%, 60%, 100% { transform: translateY(0); }
+        30% { transform: translateY(4px); }
+    }
     .btn,.project-link,.example,.theme,.more-tags { transition: filter 180ms,box-shadow 180ms,border-color 180ms; }
     .project-card { transition: transform 220ms,box-shadow 220ms; }
     .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #0002; }
@@ -167,7 +173,8 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--line); f
 }
 @media (max-width: 46rem) {
     .hero-grid,.about-layout,.projects-grid,.skills-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
-    .profile-card { width: min(64%,260px); margin: 8px auto 0; }
+    .hero-grid { gap: 16px; }
+    .profile-card { width: min(64%,260px); margin: 0 auto; }
     h1 { font-size: clamp(1.9rem,9.7vw,4rem); }
     .hero-actions .btn { flex: 1 1 144px; padding-inline: 8px; }
     .section-heading { margin-bottom: 24px; }

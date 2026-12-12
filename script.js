@@ -130,7 +130,7 @@ if ("ResizeObserver" in window && "showPopover" in HTMLElement.prototype) {
             more.hidden = true;
             row.prepend(...tags);
             let visible = tags.length;
-            while (visible && row.scrollWidth > row.clientWidth) {
+            while (visible > 4 || (visible && row.scrollWidth > row.clientWidth)) {
                 extra.prepend(tags[--visible]);
                 more.hidden = false;
                 count.textContent = "+" + (tags.length - visible);
