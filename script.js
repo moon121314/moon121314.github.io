@@ -104,3 +104,38 @@ if ("IntersectionObserver" in window) {
     });
     document.querySelectorAll(".section:not(.hero) > .container").forEach(item => observer.observe(item));
 }
+
+// Keep the visible chips on one line and preserve access to every technology.
+if ("ResizeObserver" in window && "showPopover" in HTMLElement.prototype) {
+    document.querySelectorAll(".project-tags").forEach(row => {
+        const tags = [...row.children];
+        const extra = document.createElement("div");
+        extra.id = row.closest("article").id + "-tags";
+        extra.className = "tag-popover";
+        extra.popover = "auto";
+        const more = document.createElement("button");
+        more.className = "more-tags";
+        more.popoverTargetElement = extra;
+        const count = document.createElement("span");
+        more.append(count);
+        row.append(more, extra);
+        row.classList.add("compact");
+
+        let lastWidth;
+        new ResizeObserver(([entry]) => {
+            const width = entry.contentRect.width;
+            if (width === lastWidth) return;
+            lastWidth = width;
+            extra.hidePopover();
+            more.hidden = true;
+            row.prepend(...tags);
+            let visible = tags.length;
+            while (visible && row.scrollWidth > row.clientWidth) {
+                extra.prepend(tags[--visible]);
+                more.hidden = false;
+                count.textContent = "+" + (tags.length - visible);
+                more.setAttribute("aria-label", "Show " + (tags.length - visible) + " more technologies");
+            }
+        }).observe(row);
+    });
+}
