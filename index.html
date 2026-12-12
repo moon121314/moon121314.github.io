@@ -48,15 +48,15 @@
                 <div class="hero-content">
                     <p class="eyebrow">Python Backend Developer</p>
                     <h1>Md Kamruzzaman <span class="preferred-name">(Moon)</span></h1>
-                    <p class="hero-description">I build REST APIs with <strong>Django and FastAPI</strong> as a Full Stack Developer Intern at Felna Tech. I’m looking for a junior Python backend role.</p>
+                    <p class="hero-description">I build REST APIs with <strong>Django and FastAPI</strong> and optimize PostgreSQL queries at Felna Tech. I’m open to junior Python backend roles.</p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                        <a href="Md_Kamruzzaman_Junior_Python_Developer.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
                     </div>
                     <div class="hero-links">
+                        <a href="#contact">Contact Me</a>
                         <a href="https://github.com/moon121314" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://www.linkedin.com/in/kamruzzaman-moon-5a83281b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="Md_Kamruzzaman_CV(latest).pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
                     </div>
                 </div>
                 <figure class="profile-card">
@@ -87,13 +87,14 @@
                 <article class="experience-card experience-grid">
                     <div>
                         <p class="eyebrow"><time datetime="2026-10">Oct 2026</time> – Present</p>
-                        <h3>Full Stack Developer Intern</h3>
+                        <h3>Software Engineering Intern</h3>
                         <p class="organization">Felna Tech</p>
                     </div>
                     <ul>
-                        <li>Build backend features and REST endpoints with <strong>Django and FastAPI</strong>. Trace how each request moves through the existing code before making changes.</li>
-                        <li>Update existing pages in JavaScript, HTML, and CSS when backend changes affect the interface.</li>
-                        <li>Apply feedback from senior developers’ code reviews to follow the team’s conventions.</li>
+                        <li>Build and maintain REST APIs with <strong>Django and FastAPI</strong> and validate incoming data.</li>
+                        <li>Integrate PostgreSQL databases and optimize queries for existing applications.</li>
+                        <li>Develop backend features and update the interface for the IGL Group website.</li>
+                        <li>Customized a website’s admin panel and frontend and deployed the site through cPanel.</li>
                     </ul>
                 </article>
             </div>
@@ -117,7 +118,7 @@
                         <ul class="project-features">
                             <li>Serialized updates with PostgreSQL row locks so concurrent events use the latest state.</li>
                             <li>Used a state machine for signal transitions and a two-pass recovery routine for restarts.</li>
-                            <li>Added tests for state transitions, duplicate events, and queue behavior.</li>
+                            <li>Wrote 50 automated tests covering concurrent updates, duplicate events, and signal transitions.</li>
                         </ul>
                         <div class="project-tags">
                             <span>Python</span>
@@ -147,11 +148,11 @@
                             <h3>Expense Tracker API</h3>
                         </header>
                         <p class="project-description">
-                            Built a REST API to make personal expenses easier to record and review, with filters for category and minimum amount.
+                            Built eight REST endpoints for recording and reviewing expenses, with pagination and filters for category and minimum amount.
                         </p>
                         <ul class="project-features">
                             <li>Used SQLAlchemy with PostgreSQL and versioned schema changes with Alembic.</li>
-                            <li>Separated request handling, business logic, and database access.</li>
+                            <li>Used JWT authentication to limit each user to their own expense records.</li>
                         </ul>
                         <div class="project-tags">
                             <span>Python</span>
@@ -181,7 +182,7 @@
                             Built an API that classifies free-text expense descriptions using TF-IDF and logistic regression.
                         </p>
                         <ul class="project-features">
-                            <li>Loaded the model once at startup so requests can reuse it.</li>
+                            <li>Loaded the model at startup and measured about 5 ms per prediction. Load-tested the API at over 500 requests per second.</li>
                             <li>Tracked experiments in MLflow and added Prometheus metrics for request latency and prediction counts.</li>
                         </ul>
                         <div class="project-tags">
@@ -252,6 +253,7 @@ Content-Type: application/json
                             <li>Python</li>
                             <li>Django</li>
                             <li>FastAPI</li>
+                            <li>Pydantic</li>
                             <li>REST APIs</li>
                         </ul>
                     </article>
@@ -265,19 +267,19 @@ Content-Type: application/json
                         </ul>
                     </article>
                     <article class="skill-card">
-                        <h3>Frontend</h3>
+                        <h3>ML &amp; MLOps</h3>
                         <ul class="tags" role="list">
-                            <li>JavaScript</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
+                            <li>scikit-learn</li>
+                            <li>MLflow</li>
+                            <li>Prometheus</li>
+                            <li>Grafana</li>
                         </ul>
                     </article>
                     <article class="skill-card">
-                        <h3>Engineering tools</h3>
+                        <h3>Testing &amp; deployment</h3>
                         <ul class="tags" role="list">
                             <li>Git</li>
-                            <li>GitHub</li>
-                            <li>VS Code</li>
+                            <li>Kubernetes</li>
                             <li>pytest</li>
                             <li>Docker</li>
                             <li>GitHub Actions</li>

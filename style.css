@@ -125,7 +125,7 @@ a:hover { text-decoration-thickness: 2px; }
 .section-alt { background: var(--wash); }
 .hero {
     padding-block: clamp(2.75rem, 7vw, 6.5rem);
-    background: var(--hero);
+    background: radial-gradient(ellipse at 85% 30%, #193e42, transparent 60%), var(--hero);
     color: white;
 }
 
@@ -181,6 +181,11 @@ h1 {
 }
 
 .hero-links a { color: var(--mint); }
+.hero-description strong { color: white; }
+
+@media (max-width: 24rem) {
+    .hero-actions .btn { width: 100%; }
+}
 
 .btn {
     display: inline-flex;
@@ -253,6 +258,8 @@ h3 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -0.025em; }
     background: white;
 }
 
+.experience-card { border-inline-start: 4px solid var(--accent); }
+.experience-card li + li { margin-top: 0.65rem; }
 .experience-card h3, .project-type + h3 { margin-top: 0.45rem; }
 .experience-card .organization { margin-block: 0.45rem; color: var(--ink); font-weight: 700; }
 .experience-card li, .project-description, .project-features { color: var(--muted); }
