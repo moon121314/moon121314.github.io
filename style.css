@@ -121,9 +121,10 @@ p + p,.section-heading p,.contact-card p,details p { margin-top: 16px; }
 .projects-grid { grid-auto-rows: auto; align-items: start; }
 .project-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
 .project-metrics { display: flex; flex-wrap: wrap; gap: 8px; }
-.project-metrics.capabilities { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-.project-metrics.capabilities .project-metric { display: block; overflow-wrap: normal; word-break: normal; }
-.project-metrics.capabilities .project-metric strong { display: block; white-space: normal; }
+.project-metrics.capabilities { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; min-width: 0; }
+.project-metrics.capabilities .project-metric { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 4px; min-width: 0; max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: normal; }
+.project-metrics.capabilities .project-metric > strong,
+.project-metrics.capabilities .project-metric > span { display: block; min-width: 0; max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: normal; }
 .project-metric { margin: 0; flex: 1 1 142px; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 10px; background: var(--alt); }
 .project-metric strong { color: var(--accent); font-size: 1.18rem; white-space: nowrap; }
 .project-metric span { color: var(--muted); font-size: .84rem; line-height: 1.35; }
