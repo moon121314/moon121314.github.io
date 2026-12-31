@@ -118,9 +118,12 @@ p + p,.section-heading p,.contact-card p,details p { margin-top: 16px; }
 .projects-grid,.skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .skills-grid { align-items: start; }
 .project-card,.skill-card,.contact-card { border-radius: 16px; border: 1px solid var(--line); background: var(--card); padding: 24px; }
-.projects-grid { grid-auto-rows: auto; align-items: stretch; }
+.projects-grid { grid-auto-rows: auto; align-items: start; }
 .project-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
 .project-metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-metrics.capabilities { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.project-metrics.capabilities .project-metric { display: block; overflow-wrap: normal; word-break: normal; }
+.project-metrics.capabilities .project-metric strong { display: block; white-space: normal; }
 .project-metric { margin: 0; flex: 1 1 142px; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 10px; background: var(--alt); }
 .project-metric strong { color: var(--accent); font-size: 1.18rem; white-space: nowrap; }
 .project-metric span { color: var(--muted); font-size: .84rem; line-height: 1.35; }
@@ -182,6 +185,9 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--line); f
     .js .nav-links.open { display: grid; justify-items: start; }
     .hero-actions { gap: 8px; }
     .btn { padding-inline: 16px; font-size: .9rem; }
+}
+@media (max-width: 24rem) {
+    .project-metrics.capabilities { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 46rem) {
     .hero-grid,.about-layout,.projects-grid,.skills-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
