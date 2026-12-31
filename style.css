@@ -85,6 +85,7 @@ strong { color: var(--text); }
 .hero-links a svg { width: 24px; height: 24px; }
 .hero-links a.social-link { display: inline-flex; width: auto; height: 44px; padding-inline: 10px; gap: 8px; border-radius: 8px; text-decoration: none; }
 .hero-links a.social-link svg { width: 20px; height: 20px; }
+.leetcode-icon { display: inline-block; flex: none; background: currentColor; -webkit-mask: url("assets/leetcode.svg") center / contain no-repeat; mask: url("assets/leetcode.svg") center / contain no-repeat; }
 .scroll-cue {
     display: grid; place-items: center; width: 44px; height: 44px;
     position: absolute; inset-inline: 0; bottom: 8px; margin-inline: auto; color: var(--muted);
