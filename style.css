@@ -120,6 +120,11 @@ p + p,.section-heading p,.contact-card p,details p { margin-top: 16px; }
 .project-card,.skill-card,.contact-card { border-radius: 16px; border: 1px solid var(--line); background: var(--card); padding: 24px; }
 .projects-grid { grid-auto-rows: auto; align-items: stretch; }
 .project-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
+.project-metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-metric { margin: 0; flex: 1 1 142px; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 10px; background: var(--alt); }
+.project-metric strong { color: var(--accent); font-size: 1.18rem; white-space: nowrap; }
+.project-metric span { color: var(--muted); font-size: .84rem; line-height: 1.35; }
+.metric-note,.cold-start-note { margin-top: 0; padding-left: 12px; border-left: 2px solid var(--line); font-size: .83rem; }
 .preview { display: block; width: calc(100% + 48px); margin: -24px -24px 8px; height: auto; aspect-ratio: 560 / 208; object-fit: cover; border-radius: 15px 15px 0 0; }
 .project-type { font-size: .72rem; margin-bottom: 8px; }
 .project-problem,.project-architecture { font-size: .94rem; }

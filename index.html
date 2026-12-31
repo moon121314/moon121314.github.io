@@ -166,11 +166,15 @@
                             <p class="project-type">Python backend · Concurrency and recovery</p>
                             <h3>Factory Traffic Management System</h3>
                         </header>
-                        <p class="project-problem"><strong>Problem:</strong> Handle simultaneous intersection sensor events while keeping traffic state consistent and recoverable after a restart.</p>
+                        <div class="project-metrics" aria-label="Project highlights">
+                            <p class="project-metric"><strong>50</strong><span>automated tests</span></p>
+                        </div>
+                        <p class="project-problem"><strong>Problem:</strong> Concurrent sensor events can update one junction at once, risking lost queue changes and unsafe signal state after a restart.</p>
                         <p class="project-description">
                             An event-driven API models factory junction queues and signal transitions, including emergency preemption.
                         </p>
-                        <p class="project-architecture"><strong>Architecture:</strong> FastAPI endpoints update PostgreSQL-backed junction state through SQLAlchemy transactions; row locks serialize updates for the same junction.</p>
+                        <p class="project-architecture"><strong>Solution:</strong> PostgreSQL row locks serialize updates per junction. Event IDs and queue changes share one transaction so retries do not double-count. Startup recovery rebuilds signal state from persisted data.</p>
+                        <p class="cold-start-note">Hosted on the Render free tier; the first API request after idle may take 30–60 seconds while the service wakes.</p>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
@@ -204,11 +208,15 @@
                             <p class="project-type">Python backend · API design and data access</p>
                             <h3>Expense Tracker API</h3>
                         </header>
+                        <div class="project-metrics" aria-label="Project highlights">
+                            <p class="project-metric"><strong>91%</strong><span>test coverage</span></p>
+                            <p class="project-metric"><strong>8</strong><span>API operations</span></p>
+                        </div>
                         <p class="project-problem"><strong>Problem:</strong> Give users a reliable way to record and review expenses while keeping each user’s records separate.</p>
                         <p class="project-description">
-                            A REST API for expense records with pagination, category and amount filters, and input validation.
+                            Eight API operations cover expense workflows with pagination, category and amount filters, and input validation.
                         </p>
-                        <p class="project-architecture"><strong>Architecture:</strong> FastAPI routes use SQLAlchemy with PostgreSQL; JWT authentication scopes records to the signed-in user.</p>
+                        <p class="project-architecture"><strong>Architecture:</strong> A layered FastAPI service separates HTTP handling, business logic, and database access. SQLAlchemy with PostgreSQL persists records; JWT authentication scopes access to the signed-in user, Alembic manages migrations, and pytest covers the API.</p>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
@@ -236,16 +244,23 @@
                     </article>
 
                     <article id="ml-expense" class="project-card">
-                        <img class="preview" loading="lazy" alt="" src="assets/ml-expense.svg" width="560" height="208">
+                        <img class="preview" loading="lazy" alt="Architecture: Kubernetes orchestrates a FastAPI prediction service and scikit-learn model; Prometheus metrics feed Grafana, MLflow tracks experiments, and Evidently supports drift detection." src="assets/ml-expense.svg" width="560" height="208">
                         <header>
                             <p class="project-type">Machine learning · Model serving</p>
                             <h3>ML Expense Platform</h3>
                         </header>
+                        <div class="project-metrics" aria-label="ML engineering capabilities">
+                            <p class="project-metric"><strong>Model serving</strong><span>FastAPI + scikit-learn</span></p>
+                            <p class="project-metric"><strong>Experiment tracking</strong><span>MLflow</span></p>
+                            <p class="project-metric"><strong>Orchestration</strong><span>Kubernetes</span></p>
+                            <p class="project-metric"><strong>Monitoring</strong><span>Prometheus, Grafana, Evidently</span></p>
+                        </div>
+
                         <p class="project-problem"><strong>Problem:</strong> Turn free-text expense descriptions into useful categories through an API.</p>
                         <p class="project-description">
                             A model-serving API that classifies expense descriptions with a TF-IDF and logistic-regression pipeline.
                         </p>
-                        <p class="project-architecture"><strong>Architecture:</strong> FastAPI loads the trained scikit-learn pipeline at startup; MLflow tracks experiments and Prometheus exposes service metrics.</p>
+                        <p class="project-architecture"><strong>Architecture:</strong> Kubernetes orchestrates the FastAPI prediction service and its scikit-learn model. MLflow tracks experiments; Prometheus exposes latency and prediction-count metrics for Grafana, while Evidently supports drift detection.</p>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>scikit-learn</span>
@@ -253,11 +268,13 @@
                             <span>FastAPI</span>
                             <span>Kubernetes</span>
                             <span>Docker</span>
+                            <span>Grafana</span>
+                            <span>Evidently</span>
                         </div>
                         <ul class="project-features">
-                            <li>Loads the model at application startup for prediction requests.</li>
+                            <li>Serves a startup-loaded TF-IDF and logistic-regression model through the prediction API.</li>
                             <li>Tracks experiments with MLflow.</li>
-                            <li>Collects request latency and prediction-count metrics with Prometheus.</li>
+                            <li>Exposes service metrics through Prometheus for Grafana monitoring.</li>
                         </ul>
                         <details class="project-details"><summary>Technical details</summary>
                             <p>The project combines text vectorization with logistic regression, serves predictions through FastAPI, records experiments with MLflow, and exposes operational metrics for monitoring.</p>
@@ -273,16 +290,16 @@
                     </article>
 
                     <article id="docu-rag" class="project-card">
-                        <img class="preview" loading="lazy" alt="" src="assets/docu-rag.svg" width="560" height="208">
+                        <img class="preview" loading="lazy" alt="Illustration of a PDF document and question-answer chat, representing retrieval-augmented answers from document passages." src="assets/docu-rag.svg" width="560" height="208">
                         <header>
                             <p class="project-type">AI application · Document retrieval</p>
                             <h3>Docu-RAG API</h3>
                         </header>
-                        <p class="project-problem"><strong>Problem:</strong> Help readers find answers in PDFs without manually searching each page.</p>
+                        <p class="project-problem"><strong>Problem:</strong> Readers need relevant answers from long PDFs without searching page by page.</p>
                         <p class="project-description">
-                            An API that retrieves relevant document passages and uses them as context for question answering.
+                            A retrieval-augmented question-answering API that indexes PDF text, retrieves relevant passages, and uses them to ground a response.
                         </p>
-                        <p class="project-architecture"><strong>Architecture:</strong> The API stores document embeddings in ChromaDB, retrieves relevant passages, and passes them through LangChain to Gemini.</p>
+                        <p class="project-architecture"><strong>Architecture:</strong> FastAPI indexes PDF text as ChromaDB embeddings. For each question, it retrieves relevant passages and passes them through LangChain to Gemini as answer context.</p>
                         <div class="project-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
